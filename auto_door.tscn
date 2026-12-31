@@ -1,0 +1,110 @@
+[gd_scene format=3 uid="uid://dv77h4vjyvh8e"]
+
+[ext_resource type="Script" uid="uid://cg5jkd8u8myjc" path="res://Scripts/auto_door.gd" id="1_lok4u"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_xypn5"]
+
+[sub_resource type="BoxMesh" id="BoxMesh_xypn5"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_dltwq"]
+albedo_color = Color(1, 0, 0, 1)
+
+[sub_resource type="SphereMesh" id="SphereMesh_xypn5"]
+material = SubResource("StandardMaterial3D_dltwq")
+radius = 0.1
+height = 0.2
+
+[sub_resource type="Animation" id="Animation_uyy8g"]
+resource_name = "Open"
+length = 0.5
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("MeshInstance3D:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.5),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Vector3(0, 0, 0), Vector3(0, 1.5, 0)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("MeshInstance3D/MeshInstance3D2:mesh:material:albedo_color")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 0.3),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Color(1, 0, 0, 1), Color(0.2784314, 1, 0, 1)]
+}
+
+[sub_resource type="Animation" id="Animation_pfv7t"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("MeshInstance3D:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector3(0, 0, 0)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("MeshInstance3D/MeshInstance3D2:mesh:material:albedo_color")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Color(1, 0, 0, 1)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_nudln"]
+_data = {
+&"Open": SubResource("Animation_uyy8g"),
+&"RESET": SubResource("Animation_pfv7t")
+}
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_1gtjp"]
+size = Vector3(1.5, 1.5, 1.75)
+
+[node name="AutoDoor" type="Node3D" unique_id=61354230]
+script = ExtResource("1_lok4u")
+
+[node name="StaticBody3D" type="StaticBody3D" parent="." unique_id=1210773680]
+collision_layer = 12
+collision_mask = 59
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="StaticBody3D" unique_id=1459231381]
+transform = Transform3D(1, 0, 0, 0, 1.5, 0, 0, 0, 0.25, 0, 0, 0)
+shape = SubResource("BoxShape3D_xypn5")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="StaticBody3D" unique_id=822318025]
+transform = Transform3D(1, 0, 0, 0, 1.5, 0, 0, 0, 0.25, 0, 0, 0)
+mesh = SubResource("BoxMesh_xypn5")
+
+[node name="MeshInstance3D2" type="MeshInstance3D" parent="StaticBody3D/MeshInstance3D" unique_id=1412920681]
+transform = Transform3D(1, 0, 0, 0, 0.6666667, 0, 0, 0, 4, 0, 0.13183466, 0.64326024)
+mesh = SubResource("SphereMesh_xypn5")
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="StaticBody3D" unique_id=1574562991]
+libraries/ = SubResource("AnimationLibrary_nudln")
+
+[node name="Area3D" type="Area3D" parent="." unique_id=521922749]
+collision_layer = 11
+collision_mask = 0
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Area3D" unique_id=988794240]
+shape = SubResource("BoxShape3D_1gtjp")
+
+[connection signal="body_entered" from="Area3D" to="." method="_on_area_3d_body_entered"]

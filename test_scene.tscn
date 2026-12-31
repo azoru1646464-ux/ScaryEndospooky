@@ -1,0 +1,677 @@
+[gd_scene format=3 uid="uid://cgrtnyvyyn4p7"]
+
+[ext_resource type="PackedScene" uid="uid://d18hnh82j8erh" path="res://Scenes/player.tscn" id="1_3dogw"]
+[ext_resource type="Script" uid="uid://b6df1vfc77i1u" path="res://Scripts/test_scene.gd" id="1_d3awe"]
+[ext_resource type="PackedScene" uid="uid://bpmuss6cxc8x" path="res://Scenes/spikes.tscn" id="1_r5l72"]
+[ext_resource type="Shader" uid="uid://ypj1ik40vkfd" path="res://Scenes/sky.gdshader" id="1_rdbpf"]
+[ext_resource type="PackedScene" uid="uid://dtnkaeo04iy8m" path="res://Scenes/watcher.tscn" id="3_50ct6"]
+[ext_resource type="ArrayMesh" uid="uid://bhtldetm3crlg" path="res://Assets/Models/Bubble.obj" id="4_hb2xm"]
+[ext_resource type="Texture2D" uid="uid://c1oiqfl5ksryu" path="res://icon.svg" id="4_x033f"]
+[ext_resource type="PackedScene" uid="uid://1k23cd8ox2qf" path="res://Scenes/bee.tscn" id="7_yglu3"]
+[ext_resource type="PackedScene" uid="uid://dyr5xd16715tc" path="res://Scenes/endo_skeleton.tscn" id="8_yglu3"]
+[ext_resource type="PackedScene" uid="uid://dy83x4gj8vme3" path="res://Scenes/fades.tscn" id="9_yglu3"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_48xlc"]
+shader = ExtResource("1_rdbpf")
+shader_parameter/sky_color = Color(0.2, 0.5, 0.9, 1)
+shader_parameter/horizon_color = Color(0.5, 0.8, 1, 1)
+shader_parameter/horizon_blur = 0.1
+shader_parameter/sun_color = Color(1, 1, 0.8, 1)
+shader_parameter/sun_size = 0.05
+shader_parameter/sun_blur = 0.01
+shader_parameter/cloud_color = Color(1, 1, 1, 1)
+shader_parameter/cloud_edge_sharpness = 0.1
+shader_parameter/cloud_scale = 2.0
+shader_parameter/cloud_speed = 0.02
+
+[sub_resource type="Sky" id="Sky_r5l72"]
+sky_material = SubResource("ShaderMaterial_48xlc")
+
+[sub_resource type="Environment" id="Environment_50ct6"]
+background_mode = 2
+sky = SubResource("Sky_r5l72")
+glow_enabled = true
+glow_intensity = 0.0
+
+[sub_resource type="NavigationMesh" id="NavigationMesh_xypn5"]
+vertices = PackedVector3Array(-174.5, 1, -56.75, -78, 1, -56.75, -78, 1, -58.75, -75.75, 1, -59, -75.75, 1, -174.5, -174.5, 1, -174.5, -64, 1, -59, -64, 1, -174.5, -61.75, 1, -43.75, -0.25, 1, -26.75, 0, 1, -26.75, -61.75, 1, -58.75, 0, 1, -174.5, 0.75, 1, -2.25, 0.75, 1, -0.75, 1.25, 1, 0, 0.75, 1, -24.5, 0, 1, -24.25, 0, 1, -2.5, 1, 1, -26.25, 53.5, 1, -8, 55.25, 1, -8.25, 55, 1, -174.5, 31.25, 1, -1.5, 31.5, 1, -1, 53.5, 1, -1, 24.75, 1, -2, 24.5, 1, 0, 68, 1, -8.25, 68.25, 1, -174.5, 69.5, 1, -8.25, 69.75, 1, -6.5, 174.5, 1, -6.75, 174.5, 1, -174.5, -77, 51, -58, -77, 51, -43.75, -62.75, 51, -43.75, -62.75, 51, -58, -76.75, 1, -57.75, -76.75, 1, -44, -63, 1, -44, -63, 1, -57.75, -174.5, 1, -45, -78, 1, -45, -78, 1, -7.75, -76, 1, -8, -76, 1, -42.75, -78, 1, -43, -174.5, 1, -5.75, -78, 1, -5.75, -0.75, 1, -2.25, -1, 1, -25, -61.75, 1, -7.75, -61.75, 1, -0.25, -1, 1, -0.25, -1, 1, -26.25, -62, 1, -42.75, -63.75, 1, -42.75, -63.75, 1, -8, 54.5, 51, -7.25, 54.5, 51, 7, 68.75, 51, 7, 68.75, 51, -7.25, -77, 51, -7, -77, 51, 7, -62.75, 51, 7, -62.75, 51, -7, 54.75, 1, -7, 54.75, 1, 6.75, 68.5, 1, 6.75, 68.5, 1, -7, -76.75, 1, -6.75, -76.75, 1, 7, -63, 1, 7, -63, 1, -6.75, 69.75, 1, 6.25, 174.5, 1, 6.5, -174.5, 1, 6, -78, 1, 6, 31.5, 1, 5, 53.5, 1, 5, -7, 8.25, -0.5, -7, 8.25, 0.5, -5.75, 8.25, 0.5, -5.75, 8.25, -0.5, -63.75, 1, 8.25, -63.75, 1, 42, -62.25, 1, 42, -0.5, 1, 1, -1, 1, 0.75, -61.75, 1, 8, 12.25, 1, 18.75, 12.5, 1, 19.25, 25, 1, 5.75, 24.5, 1, 5.5, 11.25, 1, 19, 1.25, 1, 0.25, 0.5, 1, 1, 11.25, 1, 19.25, -61.75, 1, 42.5, 11.75, 1, 20, 12, 1, 20, 31, 1, 5.75, 53.5, 1, 7.75, 55.75, 1, 8, 12, 1, 174.5, 55.75, 1, 174.5, -78, 1, 42.25, -76, 1, 42, -76, 1, 8.25, -78, 1, 8, -174.5, 1, 44.25, -78, 1, 44.25, 69.5, 1, 8, 67.5, 1, 174.5, 174.5, 1, 174.5, 67.5, 1, 8, -61.75, 1, 58, -63.25, 1, 174.5, -63.5, 1, 58.25, -77, 51, 43, -77, 51, 57.25, -62.75, 51, 57.25, -62.75, 51, 43, -76.75, 1, 43.25, -76.75, 1, 57, -63, 1, 57, -63, 1, 43.25, -174.5, 1, 56, -78, 1, 56, -78, 1, 58, -76.25, 1, 58.25, -174.5, 1, 174.5, -76.5, 1, 174.5)
+polygons = [PackedInt32Array(2, 1, 0), PackedInt32Array(2, 0, 3), PackedInt32Array(3, 0, 4), PackedInt32Array(4, 0, 5), PackedInt32Array(4, 7, 3), PackedInt32Array(3, 7, 6), PackedInt32Array(9, 8, 10), PackedInt32Array(10, 8, 11), PackedInt32Array(7, 12, 11), PackedInt32Array(11, 12, 10), PackedInt32Array(11, 6, 7), PackedInt32Array(15, 14, 13), PackedInt32Array(17, 16, 18), PackedInt32Array(18, 16, 13), PackedInt32Array(19, 10, 20), PackedInt32Array(20, 10, 21), PackedInt32Array(21, 10, 12), PackedInt32Array(21, 12, 22), PackedInt32Array(25, 24, 23), PackedInt32Array(25, 23, 20), PackedInt32Array(20, 23, 26), PackedInt32Array(26, 27, 15), PackedInt32Array(16, 19, 13), PackedInt32Array(13, 19, 15), PackedInt32Array(15, 19, 26), PackedInt32Array(26, 19, 20), PackedInt32Array(21, 22, 28), PackedInt32Array(28, 22, 29), PackedInt32Array(31, 30, 32), PackedInt32Array(32, 30, 33), PackedInt32Array(33, 30, 29), PackedInt32Array(30, 28, 29), PackedInt32Array(37, 36, 34), PackedInt32Array(34, 36, 35), PackedInt32Array(41, 40, 38), PackedInt32Array(38, 40, 39), PackedInt32Array(0, 1, 42), PackedInt32Array(42, 1, 43), PackedInt32Array(45, 44, 46), PackedInt32Array(46, 44, 47), PackedInt32Array(47, 44, 48), PackedInt32Array(47, 48, 42), PackedInt32Array(42, 43, 47), PackedInt32Array(44, 49, 48), PackedInt32Array(17, 18, 50), PackedInt32Array(17, 50, 51), PackedInt32Array(51, 50, 54), PackedInt32Array(51, 54, 52), PackedInt32Array(52, 54, 53), PackedInt32Array(8, 9, 55), PackedInt32Array(58, 57, 56), PackedInt32Array(56, 8, 58), PackedInt32Array(58, 8, 52), PackedInt32Array(52, 8, 55), PackedInt32Array(52, 55, 51), PackedInt32Array(46, 57, 45), PackedInt32Array(45, 57, 58), PackedInt32Array(62, 61, 59), PackedInt32Array(59, 61, 60), PackedInt32Array(66, 65, 63), PackedInt32Array(63, 65, 64), PackedInt32Array(70, 69, 67), PackedInt32Array(67, 69, 68), PackedInt32Array(74, 73, 71), PackedInt32Array(71, 73, 72), PackedInt32Array(31, 32, 75), PackedInt32Array(75, 32, 76), PackedInt32Array(48, 49, 77), PackedInt32Array(77, 49, 78), PackedInt32Array(24, 25, 79), PackedInt32Array(79, 25, 80), PackedInt32Array(84, 83, 81), PackedInt32Array(81, 83, 82), PackedInt32Array(86, 85, 87), PackedInt32Array(87, 85, 90), PackedInt32Array(87, 90, 89), PackedInt32Array(87, 89, 88), PackedInt32Array(54, 89, 53), PackedInt32Array(53, 89, 90), PackedInt32Array(94, 93, 91), PackedInt32Array(91, 93, 92), PackedInt32Array(91, 95, 94), PackedInt32Array(94, 95, 27), PackedInt32Array(27, 95, 96), PackedInt32Array(27, 96, 15), PackedInt32Array(98, 97, 95), PackedInt32Array(95, 97, 96), PackedInt32Array(97, 98, 88), PackedInt32Array(88, 98, 99), PackedInt32Array(88, 99, 87), PackedInt32Array(99, 98, 100), PackedInt32Array(92, 93, 101), PackedInt32Array(101, 93, 102), PackedInt32Array(79, 80, 102), PackedInt32Array(102, 80, 103), PackedInt32Array(103, 104, 102), PackedInt32Array(102, 104, 101), PackedInt32Array(101, 104, 105), PackedInt32Array(105, 104, 106), PackedInt32Array(108, 107, 109), PackedInt32Array(109, 107, 110), PackedInt32Array(110, 107, 111), PackedInt32Array(110, 111, 77), PackedInt32Array(77, 78, 110), PackedInt32Array(107, 112, 111), PackedInt32Array(75, 76, 113), PackedInt32Array(113, 76, 115), PackedInt32Array(113, 115, 114), PackedInt32Array(114, 116, 113), PackedInt32Array(104, 116, 106), PackedInt32Array(106, 116, 114), PackedInt32Array(109, 85, 108), PackedInt32Array(108, 85, 86), PackedInt32Array(100, 101, 99), PackedInt32Array(99, 101, 117), PackedInt32Array(118, 117, 105), PackedInt32Array(105, 117, 101), PackedInt32Array(118, 119, 117), PackedInt32Array(123, 122, 120), PackedInt32Array(120, 122, 121), PackedInt32Array(127, 126, 124), PackedInt32Array(124, 126, 125), PackedInt32Array(111, 112, 128), PackedInt32Array(128, 112, 129), PackedInt32Array(128, 129, 130), PackedInt32Array(130, 131, 128), PackedInt32Array(128, 131, 133), PackedInt32Array(128, 133, 132), PackedInt32Array(131, 119, 133), PackedInt32Array(133, 119, 118)]
+
+[sub_resource type="BoxMesh" id="BoxMesh_xypn5"]
+size = Vector3(350, 1, 350)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_r5l72"]
+size = Vector3(350, 1, 350)
+
+[sub_resource type="BoxMesh" id="BoxMesh_dltwq"]
+size = Vector3(15, 50, 15)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_3dogw"]
+size = Vector3(15, 50, 15)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_xypn5"]
+size = Vector3(2, 2, 2)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_rdbpf"]
+albedo_texture = ExtResource("4_x033f")
+uv1_triplanar = true
+
+[sub_resource type="BoxMesh" id="BoxMesh_sbu2j"]
+material = SubResource("StandardMaterial3D_rdbpf")
+size = Vector3(2, 2, 2)
+
+[sub_resource type="SphereShape3D" id="SphereShape3D_ak5v8"]
+radius = 1.0
+
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_x033f"]
+emission_shape = 6
+emission_ring_axis = Vector3(0, 0, 1)
+emission_ring_height = 1.5
+emission_ring_radius = 1.0
+emission_ring_inner_radius = 0.0
+emission_ring_cone_angle = 90.0
+turbulence_enabled = true
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_ynm8y"]
+albedo_color = Color(0.06666667, 0.87058824, 1, 1)
+
+[sub_resource type="SphereMesh" id="SphereMesh_rdbpf"]
+material = SubResource("StandardMaterial3D_ynm8y")
+radius = 0.1
+height = 0.2
+
+[sub_resource type="Shader" id="Shader_e7mfo"]
+code = "// NOTE: Shader automatically converted from Godot Engine 4.7.2.stable's ParticleProcessMaterial.
+
+shader_type particles;
+render_mode disable_velocity;
+
+uniform vec3 direction;
+uniform float spread;
+uniform float flatness;
+uniform float inherit_emitter_velocity_ratio = 0.0;
+uniform float initial_linear_velocity_min;
+uniform float initial_linear_velocity_max;
+uniform float directional_velocity_min;
+uniform float directional_velocity_max;
+uniform float angular_velocity_min;
+uniform float angular_velocity_max;
+uniform float orbit_velocity_min;
+uniform float orbit_velocity_max;
+uniform float radial_velocity_min;
+uniform float radial_velocity_max;
+uniform float linear_accel_min;
+uniform float linear_accel_max;
+uniform float radial_accel_min;
+uniform float radial_accel_max;
+uniform float tangent_accel_min;
+uniform float tangent_accel_max;
+uniform float damping_min;
+uniform float damping_max;
+uniform float initial_angle_min;
+uniform float initial_angle_max;
+uniform float scale_min;
+uniform float scale_max;
+uniform float hue_variation_min;
+uniform float hue_variation_max;
+uniform float anim_speed_min;
+uniform float anim_speed_max;
+uniform float anim_offset_min;
+uniform float anim_offset_max;
+uniform float lifetime_randomness;
+uniform vec3 emission_shape_offset = vec3(0.0);
+uniform vec3 emission_shape_scale = vec3(1.0);
+uniform vec3 velocity_pivot = vec3(0.0);
+uniform vec4 color_value : source_color;
+uniform vec3 gravity;
+
+vec3 normalize_or_else(vec3 _in, const vec3 _else) {
+	if (_in == vec3(0.0)) {
+		return _else;
+	}
+	return normalize(_in);
+}
+
+vec4 rotate_hue(vec4 current_color, float hue_rot_angle) {
+	float hue_rot_c = cos(hue_rot_angle);
+	float hue_rot_s = sin(hue_rot_angle);
+	mat4 hue_rot_mat =
+			mat4(vec4(0.299, 0.587, 0.114, 0.0),
+					vec4(0.299, 0.587, 0.114, 0.0),
+					vec4(0.299, 0.587, 0.114, 0.0),
+					vec4(0.000, 0.000, 0.000, 1.0)) +
+			mat4(vec4(0.701, -0.587, -0.114, 0.0),
+					vec4(-0.299, 0.413, -0.114, 0.0),
+					vec4(-0.300, -0.588, 0.886, 0.0),
+					vec4(0.000, 0.000, 0.000, 0.0)) *
+					hue_rot_c +
+			mat4(vec4(0.168, 0.330, -0.497, 0.0),
+					vec4(-0.328, 0.035, 0.292, 0.0),
+					vec4(1.250, -1.050, -0.203, 0.0),
+					vec4(0.000, 0.000, 0.000, 0.0)) *
+					hue_rot_s;
+	return hue_rot_mat * current_color;
+}
+
+float rand_from_seed(inout uint seed) {
+	int k;
+	int s = int(seed);
+	if (s == 0) {
+		s = 305420679;
+	}
+	k = s / 127773;
+	s = 16807 * (s - k * 127773) - 2836 * k;
+	if (s < 0) {
+		s += 2147483647;
+	}
+	seed = uint(s);
+	return float(seed % uint(65536)) / 65535.0;
+}
+
+float rand_from_seed_m1_p1(inout uint seed) {
+	return rand_from_seed(seed) * 2.0 - 1.0;
+}
+
+uint hash(uint x) {
+	x = ((x >> uint(16)) ^ x) * uint(73244475);
+	x = ((x >> uint(16)) ^ x) * uint(73244475);
+	x = (x >> uint(16)) ^ x;
+	return x;
+}
+
+struct DisplayParameters {
+	vec3 scale;
+	float hue_rotation;
+	float animation_speed;
+	float animation_offset;
+	float lifetime;
+	vec4 color;
+	float emission_texture_position;
+};
+
+struct DynamicsParameters {
+	float angle;
+	float angular_velocity;
+	float initial_velocity_multiplier;
+	float directional_velocity;
+	float radial_velocity;
+	float orbit_velocity;
+};
+
+struct PhysicalParameters {
+	float linear_accel;
+	float radial_accel;
+	float tangent_accel;
+	float damping;
+};
+
+void calculate_initial_physical_params(inout PhysicalParameters params, inout uint alt_seed) {
+	params.linear_accel = mix(linear_accel_min, linear_accel_max, rand_from_seed(alt_seed));
+	params.radial_accel = mix(radial_accel_min, radial_accel_max, rand_from_seed(alt_seed));
+	params.tangent_accel = mix(tangent_accel_min, tangent_accel_max, rand_from_seed(alt_seed));
+	params.damping = mix(damping_min, damping_max, rand_from_seed(alt_seed));
+}
+
+void calculate_initial_dynamics_params(inout DynamicsParameters params, inout uint alt_seed) {
+	// -------------------- DO NOT REORDER OPERATIONS, IT BREAKS VISUAL COMPATIBILITY
+	// -------------------- ADD NEW OPERATIONS AT THE BOTTOM
+	params.angle = mix(initial_angle_min, initial_angle_max, rand_from_seed(alt_seed));
+	params.angular_velocity = mix(angular_velocity_min, angular_velocity_max, rand_from_seed(alt_seed));
+	params.initial_velocity_multiplier = mix(initial_linear_velocity_min, initial_linear_velocity_max, rand_from_seed(alt_seed));
+	params.directional_velocity = mix(directional_velocity_min, directional_velocity_max, rand_from_seed(alt_seed));
+	params.radial_velocity = mix(radial_velocity_min, radial_velocity_max, rand_from_seed(alt_seed));
+	params.orbit_velocity = mix(orbit_velocity_min, orbit_velocity_max, rand_from_seed(alt_seed));
+}
+
+void calculate_initial_display_params(inout DisplayParameters params, inout uint alt_seed) {
+	// -------------------- DO NOT REORDER OPERATIONS, IT BREAKS VISUAL COMPATIBILITY
+	// -------------------- ADD NEW OPERATIONS AT THE BOTTOM
+	float pi = 3.14159;
+	params.scale = vec3(mix(scale_min, scale_max, rand_from_seed(alt_seed)));
+	params.scale = sign(params.scale) * max(abs(params.scale), 0.001);
+	params.hue_rotation = pi * 2.0 * mix(hue_variation_min, hue_variation_max, rand_from_seed(alt_seed));
+	params.animation_speed = mix(anim_speed_min, anim_speed_max, rand_from_seed(alt_seed));
+	params.animation_offset = mix(anim_offset_min, anim_offset_max, rand_from_seed(alt_seed));
+	params.lifetime = (1.0 - lifetime_randomness * rand_from_seed(alt_seed));
+	params.color = color_value;
+}
+
+void process_display_param(inout DisplayParameters parameters, float lifetime) {
+	// Compile-time add textures.
+	parameters.color = rotate_hue(parameters.color, parameters.hue_rotation);
+}
+
+vec3 calculate_initial_position(inout DisplayParameters params, inout uint alt_seed) {
+	float pi = 3.14159;
+	vec3 pos = vec3(0.0);
+	{ // Emission shape.
+	 	pos = vec3(0.0);
+	}
+	return pos * emission_shape_scale + emission_shape_offset;
+}
+
+vec3 get_random_direction_from_spread(inout uint alt_seed, float spread_angle) {
+	float pi = 3.14159;
+	float degree_to_rad = pi / 180.0;
+	float spread_rad = spread_angle * degree_to_rad;
+	float angle1_rad = rand_from_seed_m1_p1(alt_seed) * spread_rad;
+	float angle2_rad = rand_from_seed_m1_p1(alt_seed) * spread_rad * (1.0 - flatness);
+	vec3 direction_xz = vec3(sin(angle1_rad), 0.0, cos(angle1_rad));
+	vec3 direction_yz = vec3(0.0, sin(angle2_rad), cos(angle2_rad));
+	direction_yz.z = direction_yz.z / max(0.0001, sqrt(abs(direction_yz.z))); // Better uniform distribution.
+	vec3 spread_direction = vec3(direction_xz.x * direction_yz.z, direction_yz.y, direction_xz.z * direction_yz.z);
+	vec3 direction_nrm = length(direction) > 0.0 ? normalize(direction) : vec3(0.0, 0.0, 1.0);
+	// Rotate spread to direction.
+	vec3 binormal = cross(vec3(0.0, 1.0, 0.0), direction_nrm);
+	if (length(binormal) < 0.0001) {
+		// Direction is parallel to Y. Choose Z as the binormal.
+		binormal = vec3(0.0, 0.0, 1.0);
+	}
+	binormal = normalize(binormal);
+	vec3 normal = cross(binormal, direction_nrm);
+	spread_direction = binormal * spread_direction.x + normal * spread_direction.y + direction_nrm * spread_direction.z;
+	return normalize(spread_direction);
+}
+
+vec3 process_radial_displacement(DynamicsParameters param, float lifetime, inout uint alt_seed, mat4 transform, mat4 emission_transform, float delta) {
+	vec3 radial_displacement = vec3(0.0);
+	if (delta < 0.001) {
+		return radial_displacement;
+	}
+	float radial_displacement_multiplier = 1.0;
+	vec3 global_pivot = (emission_transform * vec4(velocity_pivot, 1.0)).xyz;
+	if (length(transform[3].xyz - global_pivot) > 0.01) {
+		radial_displacement = normalize(transform[3].xyz - global_pivot) * radial_displacement_multiplier * param.radial_velocity;
+	} else {
+		radial_displacement = get_random_direction_from_spread(alt_seed, 360.0) * param.radial_velocity;
+	}
+	if (radial_displacement_multiplier * param.radial_velocity < 0.0) {
+		// Prevent inwards velocity to flicker once the point is reached.
+		radial_displacement = normalize(radial_displacement) * min(abs(radial_displacement_multiplier * param.radial_velocity), length(transform[3].xyz - global_pivot) / delta);
+	}
+	return radial_displacement;
+}
+
+void process_physical_parameters(inout PhysicalParameters params, float lifetime_percent) {
+}
+
+void start() {
+	uint base_number = NUMBER;
+	uint alt_seed = hash(base_number + uint(1) + RANDOM_SEED);
+	DisplayParameters params;
+	calculate_initial_display_params(params, alt_seed);
+	// Reset alt seed?
+	//alt_seed = hash(base_number + uint(1) + RANDOM_SEED);
+	DynamicsParameters dynamic_params;
+	calculate_initial_dynamics_params(dynamic_params, alt_seed);
+	PhysicalParameters physics_params;
+	calculate_initial_physical_params(physics_params, alt_seed);
+	process_display_param(params, 0.0);
+	if (rand_from_seed(alt_seed) > AMOUNT_RATIO) {
+		ACTIVE = false;
+	}
+
+	if (RESTART_CUSTOM) {
+		CUSTOM = vec4(0.0);
+		CUSTOM.w = params.lifetime;
+		CUSTOM.x = dynamic_params.angle;
+		USERDATA1.w = 0.0;
+	}
+	if (RESTART_COLOR) {
+		COLOR = params.color;
+	}
+	if (RESTART_ROT_SCALE) {
+		TRANSFORM[0].xyz = vec3(1.0, 0.0, 0.0);
+		TRANSFORM[1].xyz = vec3(0.0, 1.0, 0.0);
+		TRANSFORM[2].xyz = vec3(0.0, 0.0, 1.0);
+	}
+	process_display_param(params, 0.0);
+
+	if (RESTART_POSITION) {
+		TRANSFORM[3].xyz = calculate_initial_position(params, alt_seed);
+		TRANSFORM = EMISSION_TRANSFORM * TRANSFORM;
+	}
+	if (RESTART_VELOCITY) {
+		// We use USERDATA to accumulate our velocities. That way, we can pass both animated velocities and accumulated velocities from
+		// acceleration in VELOCITY, allowing for proper interpolation of animated velocities as well. 
+		USERDATA1.xyz = get_random_direction_from_spread(alt_seed, spread) * dynamic_params.initial_velocity_multiplier;
+	} else {
+		USERDATA1.xyz = VELOCITY.xyz;
+	}
+
+	process_display_param(params, 0.0);
+
+	USERDATA1.xyz = (EMISSION_TRANSFORM * vec4(USERDATA1.xyz, 0.0)).xyz;
+	USERDATA1.xyz += EMITTER_VELOCITY * inherit_emitter_velocity_ratio;
+	
+	TRANSFORM[3].xyz = EMISSION_TRANSFORM[3].xyz;
+}
+
+
+
+void process() {
+	uint base_number = NUMBER;
+	//if (repeatable) {
+	//	base_number = INDEX;
+	//}
+	uint alt_seed = hash(base_number + uint(1) + RANDOM_SEED);
+	DisplayParameters params;
+	calculate_initial_display_params(params, alt_seed);
+	DynamicsParameters dynamic_params;
+	calculate_initial_dynamics_params(dynamic_params, alt_seed);
+	PhysicalParameters physics_params;
+	calculate_initial_physical_params(physics_params, alt_seed);
+
+	float pi = 3.14159;
+	float degree_to_rad = pi / 180.0;
+
+	bool first_frame = CUSTOM.y == 0.0;
+	CUSTOM.y += DELTA / LIFETIME;
+	CUSTOM.y = mix(CUSTOM.y, 1.0, INTERPOLATE_TO_END);
+	float lifetime_percent = CUSTOM.y / params.lifetime;
+	if (CUSTOM.y > CUSTOM.w) {
+		ACTIVE = false;
+	}
+
+	// Calculate all velocity.
+	vec3 controlled_displacement = vec3(0.0);
+	controlled_displacement += process_radial_displacement(dynamic_params, lifetime_percent, alt_seed, TRANSFORM, EMISSION_TRANSFORM, DELTA);
+
+	process_physical_parameters(physics_params, lifetime_percent);
+	vec3 force;
+	{
+		// Copied from previous version.
+		vec3 pos = TRANSFORM[3].xyz;
+		force = gravity;
+		// Apply linear acceleration.
+		force += length(USERDATA1.xyz) > 0.0 ? normalize(USERDATA1.xyz) * physics_params.linear_accel : vec3(0.0);
+		// Apply radial acceleration.
+		vec3 org = EMISSION_TRANSFORM[3].xyz;
+		vec3 diff = pos - org;
+		force += length(diff) > 0.0 ? normalize(diff) * physics_params.radial_accel : vec3(0.0);
+		// Apply tangential acceleration.
+		float tangent_accel_val = physics_params.tangent_accel;
+		vec3 crossDiff = cross(normalize(diff), normalize(gravity));
+		force += length(crossDiff) > 0.0 ? normalize(crossDiff) * tangent_accel_val : vec3(0.0);
+		force += ATTRACTOR_FORCE;
+		// Apply attractor forces.
+		USERDATA1.xyz += force * DELTA;
+	}
+	{
+		// Copied from previous version.
+		if (physics_params.damping > 0.0) {
+			float v = length(USERDATA1.xyz);
+			v -= physics_params.damping * DELTA;
+			if (v < 0.0) {
+				USERDATA1.xyz = vec3(0.0);
+			} else {
+				USERDATA1.xyz = normalize(USERDATA1.xyz) * v;
+			}
+		}
+	}
+
+	// Turbulence before limiting.
+	vec3 final_velocity = controlled_displacement + USERDATA1.xyz;
+
+	VELOCITY = final_velocity;
+	TRANSFORM[3].xyz += final_velocity * DELTA;
+
+	process_display_param(params, lifetime_percent);
+
+	float base_angle = dynamic_params.angle;
+	base_angle += CUSTOM.y * LIFETIME * dynamic_params.angular_velocity;
+	CUSTOM.x = base_angle * degree_to_rad;
+	COLOR = params.color;
+
+	TRANSFORM[0].xyz = normalize_or_else(TRANSFORM[0].xyz, vec3(1.0, 0.0, 0.0));
+	TRANSFORM[1].xyz = normalize_or_else(TRANSFORM[1].xyz, vec3(0.0, 1.0, 0.0));
+	TRANSFORM[2].xyz = normalize_or_else(TRANSFORM[2].xyz, vec3(0.0, 0.0, 1.0));
+	if (first_frame) {
+		float scale_sign_x = params.scale.x < 0.0 ? -1.0 : 1.0;
+		float scale_sign_y = params.scale.y < 0.0 ? -1.0 : 1.0;
+		float scale_sign_z = params.scale.z < 0.0 ? -1.0 : 1.0;
+		float scale_minimum = 0.001;
+		TRANSFORM[0].xyz *= scale_sign_x * max(abs(params.scale.x), scale_minimum);
+		TRANSFORM[1].xyz *= scale_sign_y * max(abs(params.scale.y), scale_minimum);
+		TRANSFORM[2].xyz *= scale_sign_z * max(abs(params.scale.z), scale_minimum);
+	} else {
+		float scale_minimum = 0.001;
+		TRANSFORM[0].xyz *= max(abs(params.scale.x), scale_minimum);
+		TRANSFORM[1].xyz *= max(abs(params.scale.y), scale_minimum);
+		TRANSFORM[2].xyz *= max(abs(params.scale.z), scale_minimum);
+	}
+
+	CUSTOM.z = params.animation_offset + lifetime_percent * params.animation_speed;
+
+	if (CUSTOM.y > CUSTOM.w) {
+		ACTIVE = false;
+	}
+	
+	TRANSFORM[3].xyz = EMISSION_TRANSFORM[3].xyz;
+}
+"
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_oho3u"]
+shader = SubResource("Shader_e7mfo")
+shader_parameter/direction = Vector3(1, 0, 0)
+shader_parameter/spread = 5.0
+shader_parameter/flatness = 0.0
+shader_parameter/inherit_emitter_velocity_ratio = 0.0
+shader_parameter/initial_linear_velocity_min = 0.0
+shader_parameter/initial_linear_velocity_max = 0.0
+shader_parameter/directional_velocity_min = 0.0
+shader_parameter/directional_velocity_max = 0.0
+shader_parameter/angular_velocity_min = 0.0
+shader_parameter/angular_velocity_max = 0.0
+shader_parameter/orbit_velocity_min = 0.0
+shader_parameter/orbit_velocity_max = 0.0
+shader_parameter/radial_velocity_min = 0.0
+shader_parameter/radial_velocity_max = 0.0
+shader_parameter/linear_accel_min = 0.0
+shader_parameter/linear_accel_max = 0.0
+shader_parameter/radial_accel_min = 0.0
+shader_parameter/radial_accel_max = 0.0
+shader_parameter/tangent_accel_min = 0.0
+shader_parameter/tangent_accel_max = 0.0
+shader_parameter/damping_min = 0.0
+shader_parameter/damping_max = 0.0
+shader_parameter/initial_angle_min = 0.0
+shader_parameter/initial_angle_max = 0.0
+shader_parameter/scale_min = 1.0
+shader_parameter/scale_max = 1.0
+shader_parameter/hue_variation_min = 0.0
+shader_parameter/hue_variation_max = 0.0
+shader_parameter/anim_speed_min = 0.0
+shader_parameter/anim_speed_max = 0.0
+shader_parameter/anim_offset_min = 0.0
+shader_parameter/anim_offset_max = 0.0
+shader_parameter/lifetime_randomness = 0.0
+shader_parameter/emission_shape_offset = Vector3(0, 0, 0)
+shader_parameter/emission_shape_scale = Vector3(1, 1, 1)
+shader_parameter/velocity_pivot = Vector3(0, 0, 0)
+shader_parameter/color_value = Color(1, 1, 1, 1)
+shader_parameter/gravity = Vector3(0, -9.8, 0)
+
+[sub_resource type="Curve" id="Curve_ynm8y"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_36wwb"]
+cull_mode = 2
+shading_mode = 0
+albedo_color = Color(0.68216014, 0.9968001, 0.9999996, 1)
+use_particle_trails = true
+
+[sub_resource type="RibbonTrailMesh" id="RibbonTrailMesh_d3awe"]
+material = SubResource("StandardMaterial3D_36wwb")
+size = 0.25
+sections = 10
+section_length = 0.3
+curve = SubResource("Curve_ynm8y")
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_igwj7"]
+albedo_color = Color(1, 1, 0, 1)
+
+[sub_resource type="SphereMesh" id="SphereMesh_yglu3"]
+material = SubResource("StandardMaterial3D_igwj7")
+radius = 1.0
+height = 2.0
+
+[node name="TestScene" type="Node3D" unique_id=1236656046]
+script = ExtResource("1_d3awe")
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=698006003]
+environment = SubResource("Environment_50ct6")
+
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="." unique_id=1387725882]
+transform = Transform3D(-0.8660254, -0.43301278, 0.25, 0, 0.49999997, 0.86602545, -0.50000006, 0.75, -0.43301266, 0, 0, 0)
+light_negative = true
+shadow_enabled = true
+
+[node name="NavigationRegion3D" type="NavigationRegion3D" parent="." unique_id=293406821]
+navigation_mesh = SubResource("NavigationMesh_xypn5")
+
+[node name="Ground" type="StaticBody3D" parent="NavigationRegion3D" unique_id=1027724303 groups=["Other"]]
+collision_layer = 16
+collision_mask = 59
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="NavigationRegion3D/Ground" unique_id=859169582]
+mesh = SubResource("BoxMesh_xypn5")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="NavigationRegion3D/Ground" unique_id=1241914528]
+shape = SubResource("BoxShape3D_r5l72")
+
+[node name="Player" parent="NavigationRegion3D" unique_id=423763551 instance=ExtResource("1_3dogw")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.4999999, 0)
+
+[node name="Blocks" type="Node3D" parent="NavigationRegion3D" unique_id=581277246]
+
+[node name="Building1" type="StaticBody3D" parent="NavigationRegion3D/Blocks" unique_id=1058423312 groups=["Other"]]
+collision_layer = 8
+collision_mask = 59
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="NavigationRegion3D/Blocks/Building1" unique_id=1757288678 groups=["Other"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -69.81564, 25.5, 0)
+mesh = SubResource("BoxMesh_dltwq")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="NavigationRegion3D/Blocks/Building1" unique_id=327062621 groups=["Other"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -69.81564, 25.5, 0)
+shape = SubResource("BoxShape3D_3dogw")
+
+[node name="Building2" type="StaticBody3D" parent="NavigationRegion3D/Blocks" unique_id=1163963418 groups=["Other"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 50.087494)
+collision_layer = 8
+collision_mask = 59
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="NavigationRegion3D/Blocks/Building2" unique_id=909023302 groups=["Other"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -69.81564, 25.5, 0)
+mesh = SubResource("BoxMesh_dltwq")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="NavigationRegion3D/Blocks/Building2" unique_id=963901187 groups=["Other"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -69.81564, 25.5, 0)
+shape = SubResource("BoxShape3D_3dogw")
+
+[node name="Building3" type="StaticBody3D" parent="NavigationRegion3D/Blocks" unique_id=1536863870 groups=["Other"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -50.959946)
+collision_layer = 8
+collision_mask = 59
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="NavigationRegion3D/Blocks/Building3" unique_id=1039185619 groups=["Other"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -69.81564, 25.5, 0)
+mesh = SubResource("BoxMesh_dltwq")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="NavigationRegion3D/Blocks/Building3" unique_id=707285867 groups=["Other"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -69.81564, 25.5, 0)
+shape = SubResource("BoxShape3D_3dogw")
+
+[node name="Building4" type="StaticBody3D" parent="NavigationRegion3D/Blocks" unique_id=924015787 groups=["Other"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 176.69342, -2.0000076, -0.090911865)
+collision_layer = 8
+collision_mask = 59
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="NavigationRegion3D/Blocks/Building4" unique_id=1808818547]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -69.81564, 25.5, 0)
+mesh = SubResource("BoxMesh_dltwq")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="NavigationRegion3D/Blocks/Building4" unique_id=2122765209]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -69.81564, 25.5, 0)
+shape = SubResource("BoxShape3D_3dogw")
+
+[node name="Spikes" type="Node3D" parent="NavigationRegion3D" unique_id=605756545 groups=["Other"]]
+transform = Transform3D(2, 0, 0, 0, 2, 0, 0, 0, 2, 0, -0.5, 0)
+
+[node name="Spike1" parent="NavigationRegion3D/Spikes" unique_id=584442031 instance=ExtResource("1_r5l72")]
+transform = Transform3D(1.5, 0, 0, 0, 1.5, 0, 0, 0, 1.5, 13.10301, 1.1109613, 0)
+
+[node name="Spike2" parent="NavigationRegion3D/Spikes" unique_id=1409219553 instance=ExtResource("1_r5l72")]
+transform = Transform3D(1.5, 0, 0, 0, 1.5, 0, 0, 0, 1.5, 13.10301, 1.1109613, 1.8926258)
+
+[node name="Spike3" parent="NavigationRegion3D/Spikes" unique_id=299919996 instance=ExtResource("1_r5l72")]
+transform = Transform3D(1.5, 0, 0, 0, 1.5, 0, 0, 0, 1.5, 14.732901, 1.1109613, 1.8926258)
+
+[node name="Spike4" parent="NavigationRegion3D/Spikes" unique_id=1318945456 instance=ExtResource("1_r5l72")]
+transform = Transform3D(1.5, 0, 0, 0, 1.5, 0, 0, 0, 1.5, 14.732901, 1.1109613, 0.22897387)
+
+[node name="Watcher" parent="NavigationRegion3D" unique_id=660785240 instance=ExtResource("3_50ct6")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 11.679343, 3.4634066, 19.692513)
+
+[node name="Blcok" type="StaticBody3D" parent="NavigationRegion3D" unique_id=478269375]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="NavigationRegion3D/Blcok" unique_id=585261963]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6.434479, 6.9238105, 0)
+shape = SubResource("BoxShape3D_xypn5")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="NavigationRegion3D/Blcok" unique_id=2069439615]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6.434479, 6.9238105, 0)
+mesh = SubResource("BoxMesh_sbu2j")
+
+[node name="Bee" parent="NavigationRegion3D" unique_id=1148322933 instance=ExtResource("7_yglu3")]
+transform = Transform3D(2, 0, 0, 0, 2, 0, 0, 0, 2, 0, 1.4608221, -25.63462)
+
+[node name="EndoSkeleton" parent="NavigationRegion3D" unique_id=1313858059 instance=ExtResource("8_yglu3")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5.800255, 1.2127111, -0.0010581017)
+
+[node name="BubbleVFX" type="Node3D" parent="." unique_id=399255607]
+
+[node name="Bubble" type="MeshInstance3D" parent="BubbleVFX" unique_id=1590274790]
+transform = Transform3D(0.5, 0, 0, 0, 0.5, 0, 0, 0, 0.5, 27.723347, 1.2151289, 2.0491307)
+mesh = ExtResource("4_hb2xm")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="BubbleVFX" unique_id=369652839]
+transform = Transform3D(0.5, 0, 0, 0, 0.5, 0, 0, 0, 0.5, 27.723347, 1.6419344, 2.0491307)
+shape = SubResource("SphereShape3D_ak5v8")
+debug_color = Color(0.84587544, 0.0010011196, 0.9110092, 0.41960785)
+
+[node name="Bubbles" type="GPUParticles3D" parent="BubbleVFX" unique_id=96461561]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 27.771667, 1.7419662, 2.0550919)
+amount = 25
+lifetime = 0.25
+speed_scale = 1.5
+fixed_fps = 60
+process_material = SubResource("ParticleProcessMaterial_x033f")
+draw_pass_1 = SubResource("SphereMesh_rdbpf")
+
+[node name="Trail" type="GPUParticles3D" parent="BubbleVFX" unique_id=1959863048]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 27.784119, 1.6658163, 2.037747)
+amount = 16
+fixed_fps = 60
+transform_align = 3
+trail_enabled = true
+process_material = SubResource("ShaderMaterial_oho3u")
+draw_pass_1 = SubResource("RibbonTrailMesh_d3awe")
+
+[node name="Explosion" type="MeshInstance3D" parent="BubbleVFX" unique_id=144466734]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 27.771667, 1.5715089, 1.9947605)
+visible = false
+mesh = SubResource("SphereMesh_yglu3")
+
+[node name="OmniLight3D" type="OmniLight3D" parent="BubbleVFX" unique_id=381468521]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 27.771667, 1.5715089, 1.9947605)
+light_color = Color(0.6167596, 0.9999997, 0.99629587, 1)
+light_energy = 5.0
+light_indirect_energy = 5.277
+
+[node name="SpotLight3D" type="SpotLight3D" parent="BubbleVFX" unique_id=1053327631]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 27.771667, 1.5715089, 1.9947605)
+light_color = Color(0.83336926, 0.998988, 0.9999998, 1)
+light_energy = 1.5
+
+[node name="ColorRect" parent="." unique_id=1265734073 instance=ExtResource("9_yglu3")]

@@ -1,0 +1,110 @@
+[gd_scene format=3 uid="uid://bcdbr431kftvx"]
+
+[ext_resource type="Script" uid="uid://bi20kqetke6ca" path="res://Scripts/metal_door.gd" id="1_a2sbw"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_sbu2j"]
+albedo_color = Color(0.65834004, 0.6583399, 0.6583399, 1)
+
+[sub_resource type="BoxMesh" id="BoxMesh_xypn5"]
+material = SubResource("StandardMaterial3D_sbu2j")
+size = Vector3(3, 5, 1)
+
+[sub_resource type="Animation" id="Animation_a2sbw"]
+resource_name = "Open"
+length = 2.0
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 2),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Vector3(0, 0, 0), Vector3(0, 5, 0)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("../CollisionShape3D:position")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 2),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Vector3(0, 0, 0), Vector3(0, 5, 0)]
+}
+
+[sub_resource type="Animation" id="Animation_apkkf"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector3(0, 2.251043, 0)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("../CollisionShape3D:position")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector3(0, 0, 0)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_kvmvv"]
+_data = {
+&"Open": SubResource("Animation_a2sbw"),
+&"RESET": SubResource("Animation_apkkf")
+}
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_dltwq"]
+albedo_color = Color(1, 0, 0, 1)
+
+[sub_resource type="SphereMesh" id="SphereMesh_xypn5"]
+material = SubResource("StandardMaterial3D_dltwq")
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_fgobt"]
+size = Vector3(3, 5, 1)
+
+[node name="Metal Door" type="Node3D" unique_id=266579775]
+script = ExtResource("1_a2sbw")
+
+[node name="Metadoors" type="StaticBody3D" parent="." unique_id=1950569870]
+collision_layer = 8
+collision_mask = 59
+
+[node name="Door" type="MeshInstance3D" parent="Metadoors" unique_id=1636904288]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.251043, 0)
+mesh = SubResource("BoxMesh_xypn5")
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="Metadoors/Door" unique_id=333302318]
+libraries/ = SubResource("AnimationLibrary_kvmvv")
+
+[node name="Button" type="Area3D" parent="Metadoors/Door" unique_id=48854007]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.02703023, -1.2502158, 0.31618214)
+collision_layer = 8
+collision_mask = 32
+
+[node name="Collision" type="CollisionShape3D" parent="Metadoors/Door/Button" unique_id=1076310245]
+debug_color = Color(0.66704655, 0.5113336, 0, 0.41960785)
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Metadoors/Door/Button" unique_id=166249786]
+mesh = SubResource("SphereMesh_xypn5")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Metadoors" unique_id=1724071348]
+shape = SubResource("BoxShape3D_fgobt")
+
+[connection signal="area_entered" from="Metadoors/Door/Button" to="." method="_on_button_area_entered"]

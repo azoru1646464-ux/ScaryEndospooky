@@ -1,0 +1,152 @@
+[gd_scene format=3 uid="uid://3krilsv3d7b4"]
+
+[ext_resource type="FontFile" uid="uid://pxunnjp6afa6" path="res://Assets/Textures/audex/Audex-Italic.otf" id="1_8ul2p"]
+[ext_resource type="PackedScene" uid="uid://d18hnh82j8erh" path="res://Scenes/player.tscn" id="2_ehvbt"]
+
+[sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_8ul2p"]
+sky_top_color = Color(0.0143389385, 0.029590799, 0.17251009, 1)
+sky_horizon_color = Color(0, 0, 0, 1)
+ground_horizon_color = Color(0.66224277, 0.6717428, 0.6867428, 1)
+
+[sub_resource type="Sky" id="Sky_ehvbt"]
+sky_material = SubResource("ProceduralSkyMaterial_8ul2p")
+
+[sub_resource type="Environment" id="Environment_00ydq"]
+background_mode = 2
+sky = SubResource("Sky_ehvbt")
+glow_enabled = true
+
+[sub_resource type="BoxMesh" id="BoxMesh_xypn5"]
+size = Vector3(10, 1, 10)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_00ydq"]
+size = Vector3(10, 1, 10)
+
+[sub_resource type="BoxMesh" id="BoxMesh_8ul2p"]
+size = Vector3(5, 1, 5)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_ehvbt"]
+size = Vector3(5, 1, 5)
+
+[sub_resource type="BoxMesh" id="BoxMesh_ehvbt"]
+size = Vector3(10, 1, 10)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_ent5r"]
+size = Vector3(10, 1, 10)
+
+[node name="TutorialNew" type="Node3D" unique_id=1533109218]
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=142292088]
+environment = SubResource("Environment_00ydq")
+
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="." unique_id=193582229]
+transform = Transform3D(-0.6123724, 0.047367066, 0.78914917, 0.6123724, 0.6597397, 0.43559575, -0.50000006, 0.75, -0.4330127, 0, 17.820885, 0)
+light_color = Color(0, 1, 0.6745098, 1)
+shadow_enabled = true
+
+[node name="MovementTest" type="Node3D" parent="." unique_id=1922613187]
+
+[node name="Floor" type="StaticBody3D" parent="MovementTest" unique_id=877633455]
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="MovementTest/Floor" unique_id=568200602]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1.5, 0, 0, 2.483736)
+mesh = SubResource("BoxMesh_xypn5")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="MovementTest/Floor" unique_id=615162508]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1.5, 0, 0, 2.483736)
+shape = SubResource("BoxShape3D_00ydq")
+
+[node name="MovementText" type="Label3D" parent="MovementTest/Floor" unique_id=364766482]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.2124126, 2.2070274)
+text = "Press W-A-S-D to Move"
+font = ExtResource("1_8ul2p")
+font_size = 60
+outline_size = 34
+
+[node name="CameraText" type="Label3D" parent="MovementTest/Floor" unique_id=1911112425]
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 4.215537, 2.058359, 6.4843397)
+text = "Move Your Mouse to Rotate The Camera"
+font = ExtResource("1_8ul2p")
+font_size = 60
+outline_size = 34
+
+[node name="JumpTest" type="Node3D" parent="MovementTest" unique_id=1226511602]
+
+[node name="Floorextension" type="StaticBody3D" parent="MovementTest/JumpTest" unique_id=115173439]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.22953176, 0, -7.3116083)
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="MovementTest/JumpTest/Floorextension" unique_id=797317907]
+mesh = SubResource("BoxMesh_8ul2p")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="MovementTest/JumpTest/Floorextension" unique_id=932609367]
+shape = SubResource("BoxShape3D_ehvbt")
+
+[node name="JumpText" type="Label3D" parent="MovementTest/JumpTest/Floorextension" unique_id=5694706]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.13450527, 2.7538579, -1.8217621)
+text = "Press Space to Jump"
+font = ExtResource("1_8ul2p")
+font_size = 60
+outline_size = 34
+
+[node name="Floorextension2" type="StaticBody3D" parent="MovementTest/JumpTest" unique_id=711133394]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.22953176, 0, -14.862784)
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="MovementTest/JumpTest/Floorextension2" unique_id=949214408]
+mesh = SubResource("BoxMesh_8ul2p")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="MovementTest/JumpTest/Floorextension2" unique_id=682391411]
+shape = SubResource("BoxShape3D_ehvbt")
+
+[node name="Floorextension3" type="StaticBody3D" parent="MovementTest/JumpTest" unique_id=647233894]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.22953176, 0, -24.030434)
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="MovementTest/JumpTest/Floorextension3" unique_id=245792545]
+mesh = SubResource("BoxMesh_8ul2p")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="MovementTest/JumpTest/Floorextension3" unique_id=566570971]
+shape = SubResource("BoxShape3D_ehvbt")
+
+[node name="DashTest" type="Node3D" parent="MovementTest" unique_id=322509150]
+
+[node name="DashText" type="Label3D" parent="MovementTest/DashTest" unique_id=525131680]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.36403704, 2.3952525, -39.41651)
+text = "Press Space+Shift to Jump"
+font = ExtResource("1_8ul2p")
+font_size = 60
+outline_size = 34
+
+[node name="Floor" type="StaticBody3D" parent="MovementTest/DashTest" unique_id=1607268240]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.22953176, 0, -34.087894)
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="MovementTest/DashTest/Floor" unique_id=763955983]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -1.7804451)
+mesh = SubResource("BoxMesh_ehvbt")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="MovementTest/DashTest/Floor" unique_id=68519083]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -1.7804451)
+shape = SubResource("BoxShape3D_ent5r")
+
+[node name="Floor2" type="StaticBody3D" parent="MovementTest/DashTest" unique_id=1729486961]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.22953176, 0, -66.15538)
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="MovementTest/DashTest/Floor2" unique_id=2140337720]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -1.7804451)
+mesh = SubResource("BoxMesh_ehvbt")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="MovementTest/DashTest/Floor2" unique_id=1104871313]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -1.7804451)
+shape = SubResource("BoxShape3D_ent5r")
+
+[node name="Floor3" type="StaticBody3D" parent="MovementTest/DashTest" unique_id=1331726173]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.22953176, 0, -96.1371)
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="MovementTest/DashTest/Floor3" unique_id=905251499]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -1.7804451)
+mesh = SubResource("BoxMesh_ehvbt")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="MovementTest/DashTest/Floor3" unique_id=1620287371]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -1.7804451)
+shape = SubResource("BoxShape3D_ent5r")
+
+[node name="Player" parent="." unique_id=423763551 instance=ExtResource("2_ehvbt")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.5958937, 6.24677)

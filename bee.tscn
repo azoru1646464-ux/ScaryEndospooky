@@ -1,0 +1,127 @@
+[gd_scene format=3 uid="uid://1k23cd8ox2qf"]
+
+[ext_resource type="Script" uid="uid://cflwgf1mip4gb" path="res://Scripts/beeScriots/bee.gd" id="1_iiy0m"]
+[ext_resource type="PackedScene" uid="uid://7vm12qe68u7f" path="res://Assets/Models/Bee.glb" id="2_80wg3"]
+[ext_resource type="AudioStream" uid="uid://b26turirocgmk" path="res://Assets/Sound Effects/bear-5-scream.mp3" id="3_80wg3"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_dltwq"]
+albedo_color = Color(0, 0, 0, 1)
+
+[sub_resource type="SphereMesh" id="SphereMesh_xypn5"]
+material = SubResource("StandardMaterial3D_dltwq")
+radius = 0.25
+height = 0.5
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_xypn5"]
+radius = 0.25
+height = 0.5
+
+[sub_resource type="SphereShape3D" id="SphereShape3D_xypn5"]
+radius = 8.0
+
+[sub_resource type="Animation" id="Animation_80wg3"]
+resource_name = "Jumpscare"
+length = 0.5
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.5),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Vector3(-0.045, 0.187, -10), Vector3(-0.05, 0.187, -0.354)]
+}
+
+[sub_resource type="Animation" id="Animation_qxbm7"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector3(-0.0446304, 0.18730164, -0.35359702)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_2af24"]
+_data = {
+&"Jumpscare": SubResource("Animation_80wg3"),
+&"RESET": SubResource("Animation_qxbm7")
+}
+
+[node name="Bee" type="CharacterBody3D" unique_id=1148322933]
+transform = Transform3D(-3, 0, -2.6226832e-07, 0, 3, 0, 2.6226832e-07, 0, -3, 0, 0, 0)
+collision_mask = 35
+script = ExtResource("1_iiy0m")
+
+[node name="Bee" parent="." unique_id=2136128358 instance=ExtResource("2_80wg3")]
+transform = Transform3D(-4.371139e-09, 0, 0.1, 0, 0.1, 0, -0.1, 0, -4.371139e-09, -0.0152108455, -0.102828026, -0.12387094)
+
+[node name="Eyes" type="MeshInstance3D" parent="Bee" unique_id=1742617032]
+transform = Transform3D(0.99999976, 0, -9.947598e-14, 0, 0.99999976, 0, 9.947598e-14, 0, 0.99999976, 0.9049474, 2.577768, 0.33447266)
+mesh = SubResource("SphereMesh_xypn5")
+
+[node name="Eyes2" type="MeshInstance3D" parent="Bee" unique_id=189374266]
+transform = Transform3D(0.99999976, 0, -1.4210855e-13, 0, 0.99999976, 0, 1.4210855e-13, 0, 0.99999976, 0.9049469, 2.5777678, -0.41791272)
+mesh = SubResource("SphereMesh_xypn5")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Bee" unique_id=77709743]
+
+[node name="Collision" type="CollisionShape3D" parent="." unique_id=318541910]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.14099698, -0.0076656044)
+shape = SubResource("CapsuleShape3D_xypn5")
+debug_color = Color(0.99356717, 0, 0.24251989, 0.41960785)
+
+[node name="RayCast3D" type="RayCast3D" parent="." unique_id=1529390514]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.8661886e-08, 0.16183144, -0.033284098)
+target_position = Vector3(0, 0, -8)
+collision_mask = 2
+
+[node name="OmniLight3D" type="OmniLight3D" parent="." unique_id=1152500418]
+light_color = Color(1, 0, 0, 1)
+light_energy = 16.0
+light_indirect_energy = 16.0
+light_volumetric_fog_energy = 2.0
+omni_range = 25.0
+
+[node name="Sight" type="Area3D" parent="." unique_id=77508214]
+collision_mask = 2
+
+[node name="Collision" type="CollisionShape3D" parent="Sight" unique_id=1060572218]
+shape = SubResource("SphereShape3D_xypn5")
+debug_color = Color(0.9253984, 4.3125154e-05, 0.6783169, 0.41960785)
+
+[node name="Eyes" type="Node3D" parent="." unique_id=1956998693]
+
+[node name="ShootTimer" type="Timer" parent="." unique_id=2049884732]
+
+[node name="SpotLight3D" type="SpotLight3D" parent="." unique_id=1916231963]
+light_color = Color(1, 0, 0, 1)
+light_energy = 10.0
+light_indirect_energy = 2.0
+spot_range = 35.0
+
+[node name="Jumpscare_camera" type="Camera3D" parent="." unique_id=942527111]
+transform = Transform3D(-0.33310688, 0, 0.012285253, 0, 0.33333334, 0, -0.012285253, 0, -0.33310688, -0.0446304, 0.18730164, -0.35359702)
+
+[node name="AnimationJumpScare" type="AnimationPlayer" parent="Jumpscare_camera" unique_id=860965377]
+libraries/ = SubResource("AnimationLibrary_2af24")
+
+[node name="JumpScareSound" type="AudioStreamPlayer3D" parent="." unique_id=294076850]
+stream = ExtResource("3_80wg3")
+volume_db = 35.0
+max_db = 5.0
+pitch_scale = 5.0
+
+[node name="NavigationAgent3D" type="NavigationAgent3D" parent="." unique_id=179028973]
+
+[connection signal="body_entered" from="Sight" to="." method="_on_sight_body_entered"]
+[connection signal="body_exited" from="Sight" to="." method="_on_sight_body_exited"]
+[connection signal="timeout" from="ShootTimer" to="." method="_on_shoot_timer_timeout"]
